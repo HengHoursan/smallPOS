@@ -8,10 +8,16 @@ exports.getAllUnits = async (req, res) => {
     if (units.length === 0) {
       return res.status(404).json({ message: "No units found" });
     }
-    res.status(200).json(units.map((unit) => unit.toJSON()));
+    res.status(200).json({
+      success: true,
+      message: "Units retrieved successfully",
+      units: units.map((unit) => unit.toJSON()),
+    });
   } catch (error) {
     console.error("Error retrieving units:", error);
-    res.status(500).json({ message: "Error retrieving units", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error retrieving units", error });
   }
 };
 
@@ -23,7 +29,11 @@ exports.getUnitById = async (req, res) => {
     if (!unit) {
       return res.status(404).json({ message: "Unit not found" });
     }
-    res.status(200).json(unit.toJSON());
+    res.status(200).json({
+      sucess: true,
+      message: "Unit retrieved successfully",
+      unit: unit.toJSON(),
+    });
   } catch (error) {
     console.error("Error retrieving unit:", error);
     res.status(500).json({ message: "Error retrieving unit", error });
@@ -40,10 +50,15 @@ exports.createUnit = async (req, res) => {
     });
 
     await newUnit.save();
-    res.status(201).json(newUnit);
+    res.status(201).json({
+      success: true,
+      message: "Unit created successfully",
+    });
   } catch (error) {
     console.error("Error creating unit:", error);
-    res.status(500).json({ message: "Error creating unit", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error creating unit", error });
   }
 };
 
@@ -61,10 +76,15 @@ exports.updateUnit = async (req, res) => {
       abbreviation: abbreviation || unit.abbreviation,
     };
     unit = await Unit.findByIdAndUpdate(id, data, { new: true });
-    res.status(200).json(unit);
+    res.status(200).json({
+      success: true,
+      message: "Unit updated successfully",
+    });
   } catch (error) {
     console.error("Error updating unit:", error);
-    res.status(500).json({ message: "Error updating unit", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error updating unit", error });
   }
 };
 
@@ -77,9 +97,13 @@ exports.deleteUnit = async (req, res) => {
       return res.status(404).json({ message: "Unit not found" });
     }
     await Unit.findByIdAndDelete(id);
-    res.status(200).json({ message: "Unit deleted successfully" });
+    res
+      .status(200)
+      .json({ susuccess: true, message: "Unit deleted successfully" });
   } catch (error) {
     console.error("Error deleting unit:", error);
-    res.status(500).json({ message: "Error deleting unit", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error deleting unit", error });
   }
 };

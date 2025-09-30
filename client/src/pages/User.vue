@@ -107,7 +107,6 @@
                       link
                       type="danger"
                       @click="handleUpdateStatus(user.id, 'inactive')"
-                      :disabled="user.id === currentUser?.id"
                     >
                       Disable User
                     </base-button>
@@ -123,7 +122,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted ,computed} from "vue";
+import { ref, onMounted } from "vue";
 import BaseButton from "../components/BaseButton.vue";
 import { getAllUsers, updateUserStatus, getCurrentUser } from "../api/user.js";
 import { ElMessage } from "element-plus";
@@ -135,7 +134,7 @@ const fetchUsers = async () => {
   try {
     const getUsers = await getAllUsers();
     users.value = getUsers;
-    users.value = users.value.filter(user => user.role !== 'superadmin');
+    users.value = users.value.filter((user) => user.role !== "superadmin");
     console.log("This is user data:", users.value);
   } catch (error) {
     console.error("Error getting users:", error);
@@ -159,17 +158,7 @@ const handleUpdateStatus = async (id, status) => {
   }
 };
 onMounted(async () => {
-  isLoading.value = true;
-  try {
-    const [currentUserData] = await Promise.all([
-      getCurrentUser(),
-      fetchUsers(),
-    ]);
-    currentUser.value = currentUserData;
-  } catch (error) {
-    console.error("Error on mount:", error);
-  } finally {
-    isLoading.value = false;
-  }
+  await getCurrentUser();
+  await fetchUsers();
 });
 </script>

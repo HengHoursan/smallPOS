@@ -20,6 +20,10 @@ const unitSchema = new mongoose.Schema(
   }
 );
 
-const Unit = mongoose.model("Unit", unitSchema);
+unitSchema.methods.toJSON = function () {
+  const { __v, _id, ...Object } = this.toObject();
+  Object.id = _id;
+  return Object;
+};
 
-module.exports = Unit;
+module.exports = mongoose.model("Unit", unitSchema);

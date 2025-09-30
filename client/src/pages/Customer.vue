@@ -114,7 +114,12 @@
       </div>
     </main>
     <!-- dialog form -->
-    <el-dialog v-model="isOpenDialog" width="600px" @closed="resetForm">
+    <el-dialog
+      :title="isEditing ? 'Edit Customer' : 'Add New Customer'"
+      v-model="isOpenDialog"
+      width="600px"
+      @closed="resetForm"
+    >
       <el-form
         ref="customerFormRef"
         :model="customerForm"
@@ -296,6 +301,6 @@ const handleDeleteCustomer = async (customerId) => {
   }
 };
 onMounted(async () => {
-  fetchCustomers();
+  await fetchCustomers();
 });
 </script>

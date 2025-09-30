@@ -7,10 +7,16 @@ exports.getAllCategories = async (req, res) => {
     if (categories.length === 0) {
       return res.status(404).json({ message: "No categories found" });
     }
-    res.status(200).json(categories.toJSON());
+    res.status(200).json({
+      success: true,
+      message: "Categories retrieved successfully",
+      categories: categories.map((category) => category.toJSON()),
+    });
   } catch (error) {
     console.error("Error retrieving categories:", error);
-    res.status(500).json({ message: "Error retrieving categories", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error retrieving categories", error });
   }
 };
 
@@ -21,10 +27,16 @@ exports.getCategoryById = async (req, res) => {
     if (!category) {
       return res.status(404).json({ message: "Category not found" });
     }
-    res.status(200).json(category.toJSON());
+    res.status(200).json({
+      success: true,
+      message: "Category retrieved successfully",
+      category: category.toJSON(),
+    });
   } catch (error) {
     console.error("Error retrieving category:", error);
-    res.status(500).json({ message: "Error retrieving category", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error retrieving category", error });
   }
 };
 
@@ -36,10 +48,15 @@ exports.createCategory = async (req, res) => {
   try {
     const newCategory = new ProductCategory({ name, description });
     await newCategory.save();
-    res.status(201).json(newCategory);
+    res.status(201).json({
+      success: true,
+      message: "Category created successfully",
+    });
   } catch (error) {
     console.error("Error creating category:", error);
-    res.status(500).json({ message: "Error creating category", error });
+    res
+      .status(500)
+      .json({ success: true, message: "Error creating category", error });
   }
 };
 
@@ -55,10 +72,15 @@ exports.updateCategory = async (req, res) => {
     if (!updatedCategory) {
       return res.status(404).json({ message: "Category not found" });
     }
-    res.status(200).json(updatedCategory);
+    res.status(200).json({
+      success: true,
+      message: "Category updated successfully",
+    });
   } catch (error) {
     console.error("Error updating category:", error);
-    res.status(500).json({ message: "Error updating category", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error updating category", error });
   }
 };
 
@@ -69,9 +91,13 @@ exports.deleteCategory = async (req, res) => {
     if (!deletedCategory) {
       return res.status(404).json({ message: "Category not found" });
     }
-    res.status(200).json({ message: "Category deleted successfully" });
+    res
+      .status(200)
+      .json({ success: true, message: "Category deleted successfully" });
   } catch (error) {
     console.error("Error deleting category:", error);
-    res.status(500).json({ message: "Error deleting category", error });
+    res
+      .status(500)
+      .json({ success: false, message: "Error deleting category", error });
   }
 };
